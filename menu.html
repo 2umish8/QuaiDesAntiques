@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quai des Antiques - Menu</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="logo-section">
+      <button type="button" class="btn back">
+        <!-- Chevron left SVG -->
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M15 18L9 12L15 6"
+            stroke="#7A4E25"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+
+      <img src="https://placehold.co/58x90" alt="Logo" />
+
+      <button type="button" class="btn burger">
+        <!-- Hamburger SVG -->
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M3 6H21"
+            stroke="#7A4E25"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M3 12H21"
+            stroke="#7A4E25"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M3 18H21"
+            stroke="#7A4E25"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </header>
+
+    <nav class="menu-tabs" aria-label="Menu du restaurant" role="tablist">
+      <button type="button" role="tab" aria-selected="true">Plats</button>
+      <button type="button" role="tab" aria-selected="false">Entrées</button>
+      <button type="button" role="tab" aria-selected="false">Desserts</button>
+      <button type="button" role="tab" aria-selected="false">Vins</button>
+      <button type="button" role="tab" aria-selected="false">
+        Sans Alcool
+      </button>
+    </nav>
+
+    <main class="plates">
+      <article class="menu-item">
+        <figure class="image-container">
+          <img
+            src="https://placehold.co/344x258"
+            alt="Curry thaïlandais au poulet"
+            loading="lazy"
+          />
+        </figure>
+        <div class="item-details">
+          <h2 id="dish-1-title" class="title">Curry thaïlandais au poulet</h2>
+          <p class="description">
+            Un savoureux curry rouge au poulet, cuisiné avec des épices
+            thaïlandaises et une touche de lait de coco. Servi avec du riz
+            jasmin parfumé et des légumes frais.
+          </p>
+          <p class="price"><data value="12.99">12,99&nbsp;€</data></p>
+        </div>
+      </article>
+
+      <article class="menu-item">
+        <figure class="image-container">
+          <img
+            src="https://placehold.co/344x258"
+            alt="Poulet Général Tao"
+            loading="lazy"
+          />
+        </figure>
+        <div class="item-details">
+          <h2 id="dish-2-title" class="title">Poulet Général Tao</h2>
+          <p class="description">
+            Poulet croustillant et tendre, sauté dans une sauce sucrée et
+            épicée. Servi avec du riz et des légumes croquants.
+          </p>
+          <p class="price"><data value="15.99">15,99&nbsp;€</data></p>
+        </div>
+      </article>
+
+      <article class="menu-item">
+        <figure class="image-container">
+          <img
+            src="https://placehold.co/344x258"
+            alt="Poulet Sauté aux haricots verts"
+            loading="lazy"
+          />
+        </figure>
+        <div class="item-details">
+          <h2 id="dish-3-title" class="title">
+            Poulet Sauté aux haricots verts
+          </h2>
+          <p class="description">
+            Succombez au poulet sauté aux haricots verts, un plat facile et
+            rapide où le poulet tendre et les haricots croquants se marient à la
+            perfection.
+          </p>
+          <p class="price"><data value="14.99">14,99&nbsp;€</data></p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <address class="phone">
+        <a href="tel:+33248302910">02 48 30 29 10</a>
+      </address>
+      <button type="button" class="info">Infos</button>
+    </footer>
+  </body>
+</html>
