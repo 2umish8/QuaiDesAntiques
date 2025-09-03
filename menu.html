@@ -27,7 +27,12 @@
         </svg>
       </button>
 
-      <img src="https://placehold.co/58x90" alt="Logo" />
+      <img
+        src="images/Logo.PNG"
+        alt="Logo Quai des Antiques"
+        width="58"
+        height="90"
+      />
 
       <button type="button" class="btn burger">
         <!-- Hamburger SVG -->
@@ -63,78 +68,205 @@
     <nav class="menu-tabs" aria-label="Menu du restaurant" role="tablist">
       <button type="button" role="tab" aria-selected="true">Plats</button>
       <button type="button" role="tab" aria-selected="false">Entrées</button>
+      <button type="button" role="tab" aria-selected="false">Végétarien</button>
+      <button type="button" role="tab" aria-selected="false">
+        Plat du jour
+      </button>
+      <button type="button" role="tab" aria-selected="false">Promotions</button>
+      <button type="button" role="tab" aria-selected="false">
+        Menu Enfants
+      </button>
       <button type="button" role="tab" aria-selected="false">Desserts</button>
       <button type="button" role="tab" aria-selected="false">Vins</button>
+      <button type="button" role="tab" aria-selected="false">Cocktails</button>
+      <button type="button" role="tab" aria-selected="false">
+        Boissons chaudes
+      </button>
       <button type="button" role="tab" aria-selected="false">
         Sans Alcool
       </button>
     </nav>
 
     <main class="plates">
+      <!-- Poulet curry (image: "Poulet au curry thai.jpg") -->
       <article class="menu-item">
         <figure class="image-container">
           <img
-            src="https://placehold.co/344x258"
+            src="images/plates/Poulet au curry thai.jpg"
             alt="Curry thaïlandais au poulet"
             loading="lazy"
           />
         </figure>
         <div class="item-details">
-          <h2 id="dish-1-title" class="title">Curry thaïlandais au poulet</h2>
+          <h2 id="dish-1" class="title">Curry thaïlandais au poulet</h2>
           <p class="description">
-            Un savoureux curry rouge au poulet, cuisiné avec des épices
-            thaïlandaises et une touche de lait de coco. Servi avec du riz
-            jasmin parfumé et des légumes frais.
+            Un savoureux curry rouge au poulet, servi avec riz jasmin et légumes
+            frais.
           </p>
           <p class="price"><data value="12.99">12,99&nbsp;€</data></p>
         </div>
       </article>
 
+      <!-- Poulet General Tao (image: "VH_General-Tao-Chicken2.jpg") -->
       <article class="menu-item">
         <figure class="image-container">
           <img
-            src="https://placehold.co/344x258"
+            src="images/plates/VH_General-Tao-Chicken2.jpg"
             alt="Poulet Général Tao"
             loading="lazy"
           />
         </figure>
         <div class="item-details">
-          <h2 id="dish-2-title" class="title">Poulet Général Tao</h2>
+          <h2 id="dish-2" class="title">Poulet Général Tao</h2>
           <p class="description">
-            Poulet croustillant et tendre, sauté dans une sauce sucrée et
-            épicée. Servi avec du riz et des légumes croquants.
+            Poulet croustillant sauté dans une sauce sucrée-épicée, servi avec
+            riz et légumes.
           </p>
           <p class="price"><data value="15.99">15,99&nbsp;€</data></p>
         </div>
       </article>
 
+      <!-- Poulet haricots verts (image: "haricots-verts-a-lhonneur-am-0020-1920x1080.webp") -->
       <article class="menu-item">
         <figure class="image-container">
           <img
-            src="https://placehold.co/344x258"
-            alt="Poulet Sauté aux haricots verts"
+            src="images/plates/haricots-verts-a-lhonneur-am-0020-1920x1080.webp"
+            alt="Poulet sauté aux haricots verts"
             loading="lazy"
           />
         </figure>
         <div class="item-details">
-          <h2 id="dish-3-title" class="title">
-            Poulet Sauté aux haricots verts
-          </h2>
+          <h2 id="dish-3" class="title">Poulet sauté aux haricots verts</h2>
           <p class="description">
-            Succombez au poulet sauté aux haricots verts, un plat facile et
-            rapide où le poulet tendre et les haricots croquants se marient à la
-            perfection.
+            Poulet tendre et haricots croquants, sautés pour une saveur simple
+            et authentique.
           </p>
           <p class="price"><data value="14.99">14,99&nbsp;€</data></p>
         </div>
       </article>
+
+      <!-- Filet de bar (image: "i190963-bar-grille.jpeg") -->
+      <article class="menu-item">
+        <figure class="image-container">
+          <img
+            src="images/plates/i190963-bar-grille.jpeg"
+            alt="Filet de bar grillé"
+            loading="lazy"
+          />
+        </figure>
+        <div class="item-details">
+          <h2 id="dish-4" class="title">Filet de bar grillé</h2>
+          <p class="description">
+            Filet de bar poêlé ou grillé, accompagné de légumes de saison.
+          </p>
+          <p class="price"><data value="25.50">25,50&nbsp;€</data></p>
+        </div>
+      </article>
+
+      <!-- Salade César (image: "Ceaser salad.jpg") -->
+      <article class="menu-item">
+        <figure class="image-container">
+          <img
+            src="images/plates/Ceaser salad.jpg"
+            alt="Salade César"
+            loading="lazy"
+          />
+        </figure>
+        <div class="item-details">
+          <h2 id="dish-5" class="title">Salade César Quai des Antiques</h2>
+          <p class="description">
+            Notre version de la salade César avec poulet grillé, croûtons maison
+            et sauce spéciale.
+          </p>
+          <p class="price"><data value="18.00">18,00&nbsp;€</data></p>
+        </div>
+      </article>
+
+      <!-- Ravioles ricotta (image: "i8281-raviolis-ricotta-epinards-et-saumon-fume.webp") -->
+      <article class="menu-item">
+        <figure class="image-container">
+          <img
+            src="images/plates/i8281-raviolis-ricotta-epinards-et-saumon-fume.webp"
+            alt="Ravioles de ricotta et épinards"
+            loading="lazy"
+          />
+        </figure>
+        <div class="item-details">
+          <h2 id="dish-6" class="title">Ravioles de ricotta et épinards</h2>
+          <p class="description">
+            Ravioles maison farcies à la ricotta et aux épinards, nappées d'une
+            sauce citronnée.
+          </p>
+          <p class="price"><data value="16.50">16,50&nbsp;€</data></p>
+        </div>
+      </article>
+
+      <!-- Buddha Bowl (image: "tofu-buddha-bowls-peanut-sauce-8-1.jpg") -->
+      <article class="menu-item">
+        <figure class="image-container">
+          <img
+            src="images/plates/tofu-buddha-bowls-peanut-sauce-8-1.jpg"
+            alt="Buddha Bowl"
+            loading="lazy"
+          />
+        </figure>
+        <div class="item-details">
+          <h2 id="dish-7" class="title">Buddha Bowl Quai des Antiques</h2>
+          <p class="description">
+            Quinoa, pois chiches rôtis, avocat, légumes croquants et sauce
+            tahini maison.
+          </p>
+          <p class="price"><data value="14.00">14,00&nbsp;€</data></p>
+        </div>
+      </article>
+
+      <!-- Fish and Chips (image: "i108231-fish-and-chips.jpeg") -->
+      <article class="menu-item">
+        <figure class="image-container">
+          <img
+            src="images/plates/i108231-fish-and-chips.jpeg"
+            alt="Fish and Chips"
+            loading="lazy"
+          />
+        </figure>
+        <div class="item-details">
+          <h2 id="dish-8" class="title">Fish and Chips</h2>
+          <p class="description">
+            Poisson pané croustillant servi avec frites maison et sauce tartare.
+          </p>
+          <p class="price"><data value="13.50">13,50&nbsp;€</data></p>
+        </div>
+      </article>
+
+      <!-- Mini Pizza (image: "i182845-mini-pizza-ramadan.webp") -->
+      <article class="menu-item">
+        <figure class="image-container">
+          <img
+            src="images/plates/i182845-mini-pizza-ramadan.webp"
+            alt="Mini Pizza"
+            loading="lazy"
+          />
+        </figure>
+        <div class="item-details">
+          <h2 id="dish-9" class="title">Mini Pizza</h2>
+          <p class="description">
+            Petite pizza maison, garnie d'ingrédients frais selon la saison.
+          </p>
+          <p class="price"><data value="9.50">9,50&nbsp;€</data></p>
+        </div>
+      </article>
     </main>
 
-    <footer class="footer">
-      <address class="phone">
-        <a href="tel:+33248302910">02 48 30 29 10</a>
-      </address>
-      <button type="button" class="info">Infos</button>
+    <footer class="footer" role="contentinfo" aria-label="Pied de page">
+      <div class="footer-inner">
+        <div class="footer-contact" aria-label="Contact">
+          <a href="tel:+33248302910" class="phone">02 48 30 29 10</a>
+        </div>
+
+        <div class="footer-actions">
+          <button type="button" class="info">Infos</button>
+        </div>
+      </div>
     </footer>
   </body>
 </html>

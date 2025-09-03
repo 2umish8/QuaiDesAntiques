@@ -6,6 +6,11 @@
   --active-color: #7a4e25;
   --important-color: #517060;
   --footer-size: 1.5rem;
+  --muted: rgba(18, 34, 48, 0.06);
+  --glass: rgba(255, 255, 255, 0.6);
+  --card-radius: 12px;
+  --transition-fast: 180ms;
+  --transition-smooth: 300ms;
 }
 
 body {
@@ -14,6 +19,18 @@ body {
   justify-content: space-between;
   align-items: center;
   background: var(--background-color);
+  /* subtle layered background for depth */
+  background-image: radial-gradient(
+      circle at 10% 10%,
+      rgba(122, 78, 37, 0.02),
+      transparent 10%
+    ),
+    radial-gradient(circle at 90% 90%, rgba(81, 112, 96, 0.02), transparent 12%);
+  color: var(--text-color);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 header {
@@ -23,6 +40,9 @@ header {
   justify-content: space-between;
   align-items: center;
   align-self: stretch;
+  /* gentle elevated bar to separate content */
+  background: transparent;
+  backdrop-filter: blur(4px) saturate(1.02);
 }
 
 button,
@@ -30,36 +50,148 @@ a {
   color: var(--button-color);
 }
 
+/* Boutons icônes (burger / back) : supprimer bordure par défaut et padding
+   mais conserver un indicateur d'accès clavier via :focus-visible */
+.btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.btn svg {
+  display: block; /* évite un petit offset inline */
+}
+
+.btn {
+  transition: transform var(--transition-fast) ease,
+    opacity var(--transition-fast) ease;
+}
+.btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  opacity: 0.97;
+}
+
+.btn:focus {
+  outline: none; /* suppression de l'outline natif */
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--active-color);
+  outline-offset: 3px;
+}
+
+/* Modern footer: centered content, subtle shadow, responsive layout */
+
+/* Elegant paper-style footer (no glass effect) */
+footer.footer {
+  width: 100%;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  background-color: var(--content-color);
+  /* subtle vertical paper gradient for depth */
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.6),
+    rgba(248, 245, 240, 0.95)
+  );
+  background-blend-mode: overlay;
+  /* faint inner highlight + soft outer shadow for a paper card feel */
+  box-shadow: 0 -4px 12px rgba(18, 36, 48, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  border-top: 1px solid rgba(122, 78, 37, 0.06);
+  padding: 0.7rem 1rem;
+  box-sizing: border-box;
+  z-index: 40;
+}
+
+.footer-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center; /* center phone + button */
+}
+
+.footer-contact {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  color: var(--text-color);
+  font-size: 0.95rem;
+  margin-right: 0.75rem;
+}
+
+.footer-contact a {
+  color: var(--button-color);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-contact a:hover,
+.footer-contact a:focus {
+  color: var(--active-color);
+  text-decoration: underline;
+}
+
+.footer-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.footer-actions .info {
+  background: var(--active-color);
+  color: white;
+  border: none;
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(122, 78, 37, 0.12);
+}
+
+.footer-actions .info:hover {
+  transform: translateY(-2px);
+}
+
+.footer-actions .info:focus-visible {
+  outline: 3px solid rgba(122, 78, 37, 0.15);
+  outline-offset: 3px;
+}
+
+/* footer-brand removed: layout simplified to phone + action */
+
 main.plates {
   padding: 0.5rem 1rem 0;
   display: flex;
   flex-flow: row wrap;
-  align-items: center;
+  align-items: flex-start;
+  justify-content: flex-start;
   gap: 10px;
-  align-self: stretch;
-}
-
-footer {
-  width: 100%;
-  position: fixed;
-  bottom: 0;
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
-  justify-content: center;
-  align-items: center;
-  background: var(--content-color);
-  height: var(--footer-size);
 }
 
 article {
   background: var(--content-color);
   display: flex;
   flex-flow: column;
-  width: 300px;
+  flex: 1;
+  min-width: 350px;
+  max-width: 550px;
   height: 300px;
   border-radius: 10px;
   padding: 1rem;
+  box-shadow: 0 6px 18px var(--muted), inset 0 1px 0 var(--glass);
+  transition: transform var(--transition-smooth) ease,
+    box-shadow var(--transition-smooth) ease;
+  overflow: hidden;
+}
+
+article.menu-item:hover,
+article.menu-item:focus-within {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 36px rgba(18, 34, 48, 0.12);
 }
 
 figure {
@@ -68,6 +200,18 @@ figure {
   margin: 0;
   height: 200px;
   overflow: hidden;
+}
+
+figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-smooth) ease;
+}
+
+article.menu-item:hover figure img,
+article.menu-item:focus-within figure img {
+  transform: scale(1.06) translateZ(0);
 }
 
 h2 {
@@ -88,10 +232,21 @@ p {
   justify-content: space-between;
 }
 
+.item-details .title {
+  font-family: "Playfair Display", serif;
+  letter-spacing: -0.01em;
+}
+
 /* Paragraphe de description (anciennement .text) */
 .description {
   margin: 0.5rem 0;
   color: var(--text-color);
+}
+
+.description {
+  opacity: 0.95;
+  line-height: 1.45;
+  font-size: 0.98rem;
 }
 
 .price {
@@ -100,4 +255,156 @@ p {
   color: var(--important-color);
   text-align: right;
   margin: 0;
+}
+
+.price {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(81, 112, 96, 0.06),
+    rgba(81, 112, 96, 0.02)
+  );
+}
+
+.menu-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.menu-tabs button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem; /* 24px */
+  font-style: italic;
+  line-height: 1.05; /* 25px / 24px */
+  letter-spacing: 0.1rem; /* 2.4px */
+  padding: 0;
+  position: relative;
+  transition: color var(--transition-fast) ease,
+    transform var(--transition-fast) ease;
+}
+
+.menu-tabs button[aria-selected="false"] {
+  color: var(--button-color);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.menu-tabs button:hover {
+  color: var(--active-color);
+  transform: translateY(-3px);
+}
+
+.menu-tabs button[aria-selected="true"] {
+  color: var(--active-color);
+  font-weight: 700;
+  text-decoration: wavy underline;
+  text-decoration-thickness: 0.1rem; /* Approximates 10% of font-size */
+  text-underline-offset: 0.3rem; /* Approximates 20% of font-size */
+}
+
+/* animated underline accent using pseudo-element so responsive rules aren't impacted */
+.menu-tabs button[role="tab"] {
+  padding-bottom: 6px;
+}
+.menu-tabs button[role="tab"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0px;
+  height: 3px;
+  width: 0px;
+  background: linear-gradient(90deg, var(--active-color), var(--button-color));
+  border-radius: 3px;
+  transition: width var(--transition-smooth) ease;
+}
+.menu-tabs button[aria-selected="true"]::after {
+  width: 40%;
+}
+
+/* Breakpoint: Nav bar below 1000px — align items to flex-start and clip overflow
+   when items don't fit on a single line */
+@media only screen and (max-width: 999px) {
+  /* Slightly reduce header padding on narrow screens */
+  header {
+    padding: 0 12px;
+  }
+
+  /* The nav in your HTML is a sibling of header and uses the .menu-tabs class.
+     Target that class directly so the rules apply. */
+  .menu-tabs {
+    display: flex;
+    flex-wrap: nowrap; /* keep items on one line */
+    justify-content: flex-start; /* align to start */
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1rem; /* keep comfortable tappable area */
+    overflow-x: auto; /* allow horizontal scroll when items overflow */
+    overflow-y: visible; /* allow decorations (underline) to show */
+    -webkit-overflow-scrolling: touch; /* smooth scrolling on mobile */
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Ensure direct children (buttons) don't wrap and are clipped gracefully */
+  .menu-tabs > * {
+    flex: 0 0 auto; /* don't grow or shrink across multiple lines */
+    min-width: 0; /* allow shrinking when needed */
+    white-space: nowrap;
+    overflow: visible; /* allow underline and decorations to be visible */
+    text-overflow: unset; /* no forced clipping here; parent scroll handles overflow */
+  }
+  /* Light scrollbar styling */
+  .menu-tabs::-webkit-scrollbar {
+    height: 8px;
+  }
+  .menu-tabs::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+  }
+  .menu-tabs::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .menu-tabs {
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+  }
+
+  /* Footer responsive: stack elements and keep fixed at bottom */
+  footer.footer {
+    padding: 0.6rem 0.8rem;
+  }
+  .footer-inner {
+    /* keep phone + button on a single line */
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: nowrap; /* never wrap to next line */
+    overflow-x: auto; /* allow horizontal scroll if extremely narrow */
+  }
+  .footer-contact {
+    white-space: nowrap; /* prevent phone from breaking */
+    flex: 0 0 auto;
+  }
+  .footer-actions {
+    justify-content: flex-start;
+    flex: 0 0 auto;
+  }
+}
+
+/* Breakpoint: allow article elements to shrink further on narrow viewports
+   (useful when the viewport width is 850px or less) */
+@media only screen and (max-width: 850px) {
+  article {
+    min-width: 200px;
+  }
 }
