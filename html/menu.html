@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quai des Antiques - Menu</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+    <script src="../js/menu-tabs.js" defer></script>
+    <script src="../js/menu-items.js" defer></script>
+  </head>
+  <body>
+    <header class="logo-section">
+      <button type="button" class="btn back">
+        <!-- Chevron left SVG -->
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M15 18L9 12L15 6"
+            stroke="#7A4E25"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+
+      <img
+        src="../images/Logo.PNG"
+        alt="Logo Quai des Antiques"
+        width="58"
+        height="90"
+      />
+
+      <button type="button" class="btn burger">
+        <!-- Hamburger SVG -->
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M3 6H21"
+            stroke="#7A4E25"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M3 12H21"
+            stroke="#7A4E25"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M3 18H21"
+            stroke="#7A4E25"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </header>
+
+    <nav
+      id="menuTabs"
+      class="menu-tabs"
+      aria-label="Menu du restaurant"
+      role="tablist"
+      data-categories='[
+      "Plats",
+      "Entrées",
+      "Végétarien",
+      "Plat du jour",
+      "Promotions",
+      "Menu Enfants",
+      "Desserts",
+      "Vins",
+      "Cocktails",
+      "Boissons chaudes",
+      "Sans Alcool",
+      "Nouveautés"
+      ]'
+    >
+      <!-- Les onglets sont générés dynamiquement par ../js/menu-tabs.js -->
+    </nav>
+
+    <main id="plates" class="plates" data-src="../data/menu.json">
+      <!-- Les articles seront générés dynamiquement via ../js/menu-items.js -->
+    </main>
+
+    <footer class="footer" role="contentinfo" aria-label="Pied de page">
+      <div class="footer-inner">
+        <div class="footer-contact" aria-label="Contact">
+          <a href="tel:+33248302910" class="phone">02 48 30 29 10</a>
+        </div>
+
+        <div class="footer-actions">
+          <button type="button" class="info">Infos</button>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

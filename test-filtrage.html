@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test Filtrage Menu</title>
+    <style>
+      .menu-item {
+        border: 1px solid #ccc;
+        margin: 10px;
+        padding: 10px;
+        display: block;
+      }
+      .menu-item[hidden] {
+        display: none !important;
+      }
+      button {
+        margin: 5px;
+        padding: 10px;
+        background: #007cba;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+      button[aria-selected="true"] {
+        background: #005a87;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Test du filtrage par catégorie</h1>
+
+    <nav
+      id="menuTabs"
+      class="menu-tabs"
+      aria-label="Menu du restaurant"
+      role="tablist"
+      data-categories='["Plats","Entrées","Végétarien","Desserts","Vins"]'
+    >
+      <!-- Les onglets sont générés dynamiquement par ../js/menu-tabs.js -->
+    </nav>
+
+    <main id="plates" class="plates" data-src="../data/menu.json">
+      <!-- Les articles seront générés dynamiquement via ../js/menu-items.js -->
+    </main>
+
+    <script src="../js/menu-tabs.js" defer></script>
+    <script src="../js/menu-items.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,335 @@
+[
+  {
+    "id": "dish-1",
+    "title": "Curry thaïlandais au poulet",
+    "description": "Un savoureux curry rouge au poulet, servi avec riz jasmin et légumes frais.",
+    "price": 12.99,
+    "image": "../images/plates/Poulet au curry thai.jpg",
+    "alt": "Curry thaïlandais au poulet",
+    "category": "Plats"
+  },
+  {
+    "id": "dish-2",
+    "title": "Poulet Général Tao",
+    "description": "Poulet croustillant sauté dans une sauce sucrée-épicée, servi avec riz et légumes.",
+    "price": 15.99,
+    "image": "../images/plates/VH_General-Tao-Chicken2.jpg",
+    "alt": "Poulet Général Tao",
+    "category": "Plats"
+  },
+  {
+    "id": "dish-3",
+    "title": "Poulet sauté aux haricots verts",
+    "description": "Poulet tendre et haricots croquants, sautés pour une saveur simple et authentique.",
+    "price": 14.99,
+    "image": "../images/plates/haricots-verts-a-lhonneur-am-0020-1920x1080.webp",
+    "alt": "Poulet sauté aux haricots verts",
+    "category": "Plats"
+  },
+  {
+    "id": "dish-4",
+    "title": "Filet de bar grillé",
+    "description": "Filet de bar poêlé ou grillé, accompagné de légumes de saison.",
+    "price": 25.5,
+    "image": "../images/plates/i190963-bar-grille.jpeg",
+    "alt": "Filet de bar grillé",
+    "category": "Plats"
+  },
+  {
+    "id": "dish-5",
+    "title": "Salade César Quai des Antiques",
+    "description": "Notre version de la salade César avec poulet grillé, croûtons maison et sauce spéciale.",
+    "price": 18.0,
+    "image": "../images/plates/Ceaser salad.jpg",
+    "alt": "Salade César",
+    "category": "Entrées"
+  },
+  {
+    "id": "dish-6",
+    "title": "Ravioles de ricotta et épinards",
+    "description": "Ravioles maison farcies à la ricotta et aux épinards, nappées d'une sauce citronnée.",
+    "price": 16.5,
+    "image": "../images/plates/i8281-raviolis-ricotta-epinards-et-saumon-fume.webp",
+    "alt": "Ravioles de ricotta et épinards",
+    "category": "Plats"
+  },
+  {
+    "id": "dish-7",
+    "title": "Buddha Bowl Quai des Antiques",
+    "description": "Quinoa, pois chiches rôtis, avocat, légumes croquants et sauce tahini maison.",
+    "price": 14.0,
+    "image": "../images/plates/tofu-buddha-bowls-peanut-sauce-8-1.jpg",
+    "alt": "Buddha Bowl",
+    "category": "Végétarien"
+  },
+  {
+    "id": "dish-8",
+    "title": "Fish and Chips",
+    "description": "Poisson pané croustillant servi avec frites maison et sauce tartare.",
+    "price": 13.5,
+    "image": "../images/plates/i108231-fish-and-chips.jpeg",
+    "alt": "Fish and Chips",
+    "category": "Plats"
+  },
+  {
+    "id": "dish-9",
+    "title": "Mini Pizza",
+    "description": "Petite pizza maison, garnie d'ingrédients frais selon la saison.",
+    "price": 9.5,
+    "image": "../images/plates/i182845-mini-pizza-ramadan.webp",
+    "alt": "Mini Pizza",
+    "category": "Plats"
+  },
+  {
+    "id": "dish-10",
+    "title": "Carpaccio de bœuf",
+    "description": "Lamelles fines de bœuf cru, roquette, parmesan et huile de truffe.",
+    "price": 22.0,
+    "image": "https://picsum.photos/400/300?random=10",
+    "alt": "Carpaccio de bœuf",
+    "category": "Entrées"
+  },
+  {
+    "id": "dish-11",
+    "title": "Velouté de châtaigne",
+    "description": "Soupe onctueuse de châtaignes avec crème de coco et noisettes grillées.",
+    "price": 8.5,
+    "image": "https://picsum.photos/400/300?random=11",
+    "alt": "Velouté de châtaigne",
+    "category": "Entrées"
+  },
+  {
+    "id": "dish-12",
+    "title": "Foie gras mi-cuit",
+    "description": "Foie gras de canard mi-cuit, brioche toastée et chutney de figues.",
+    "price": 28.0,
+    "image": "https://picsum.photos/400/300?random=12",
+    "alt": "Foie gras mi-cuit",
+    "category": "Entrées"
+  },
+  {
+    "id": "dish-13",
+    "title": "Tartelette aux légumes confits",
+    "description": "Pâte brisée garnie de légumes de saison confits et fromage de chèvre.",
+    "price": 12.0,
+    "image": "https://picsum.photos/400/300?random=13",
+    "alt": "Tartelette aux légumes",
+    "category": "Végétarien"
+  },
+  {
+    "id": "dish-14",
+    "title": "Risotto aux champignons",
+    "description": "Riz crémeux aux cèpes et champignons de Paris, parmesan vieilli.",
+    "price": 16.0,
+    "image": "https://picsum.photos/400/300?random=14",
+    "alt": "Risotto aux champignons",
+    "category": "Végétarien"
+  },
+  {
+    "id": "dish-15",
+    "title": "Lasagnes épinards ricotta",
+    "description": "Lasagnes maison aux épinards frais, ricotta et sauce béchamel légère.",
+    "price": 15.5,
+    "image": "https://picsum.photos/400/300?random=15",
+    "alt": "Lasagnes épinards ricotta",
+    "category": "Végétarien"
+  },
+  {
+    "id": "dish-16",
+    "title": "Magret de canard aux cerises",
+    "description": "Magret de canard rosé, sauce aux cerises et gratin dauphinois.",
+    "price": 24.0,
+    "image": "https://picsum.photos/400/300?random=16",
+    "alt": "Magret de canard aux cerises",
+    "category": "Plat du jour"
+  },
+  {
+    "id": "dish-17",
+    "title": "Dorade royale en croûte",
+    "description": "Dorade entière en croûte de sel aux herbes, légumes vapeur.",
+    "price": 26.5,
+    "image": "https://picsum.photos/400/300?random=17",
+    "alt": "Dorade royale en croûte",
+    "category": "Plat du jour"
+  },
+  {
+    "id": "dish-18",
+    "title": "Entrecôte grillée",
+    "description": "Entrecôte française grillée, sauce au poivre et frites maison.",
+    "price": 28.0,
+    "image": "https://picsum.photos/400/300?random=18",
+    "alt": "Entrecôte grillée",
+    "category": "Plats"
+  },
+  {
+    "id": "dish-19",
+    "title": "Saumon en papillote",
+    "description": "Pavé de saumon cuit en papillote avec julienne de légumes.",
+    "price": 21.0,
+    "image": "https://picsum.photos/400/300?random=19",
+    "alt": "Saumon en papillote",
+    "category": "Plats"
+  },
+  {
+    "id": "dish-20",
+    "title": "Menu enfant - Nuggets",
+    "description": "Nuggets de poulet maison, frites et compote de pommes.",
+    "price": 8.0,
+    "image": "https://picsum.photos/400/300?random=20",
+    "alt": "Menu enfant nuggets",
+    "category": "Menu Enfants"
+  },
+  {
+    "id": "dish-21",
+    "title": "Menu enfant - Pâtes",
+    "description": "Pâtes au beurre ou sauce tomate, fromage râpé et jus de fruits.",
+    "price": 7.5,
+    "image": "https://picsum.photos/400/300?random=21",
+    "alt": "Menu enfant pâtes",
+    "category": "Menu Enfants"
+  },
+  {
+    "id": "dish-22",
+    "title": "Tarte Tatin",
+    "description": "Tarte aux pommes caramélisées, chantilly à la vanille.",
+    "price": 7.5,
+    "image": "https://picsum.photos/400/300?random=22",
+    "alt": "Tarte Tatin",
+    "category": "Desserts"
+  },
+  {
+    "id": "dish-23",
+    "title": "Tiramisu maison",
+    "description": "Tiramisu traditionnel au café, mascarpone et cacao.",
+    "price": 6.5,
+    "image": "https://picsum.photos/400/300?random=23",
+    "alt": "Tiramisu maison",
+    "category": "Desserts"
+  },
+  {
+    "id": "dish-24",
+    "title": "Moelleux au chocolat",
+    "description": "Fondant au chocolat noir, cœur coulant et glace vanille.",
+    "price": 8.0,
+    "image": "https://picsum.photos/400/300?random=24",
+    "alt": "Moelleux au chocolat",
+    "category": "Desserts"
+  },
+  {
+    "id": "dish-25",
+    "title": "Crème brûlée à la lavande",
+    "description": "Crème brûlée parfumée à la lavande de Provence.",
+    "price": 6.0,
+    "image": "https://picsum.photos/400/300?random=25",
+    "alt": "Crème brûlée lavande",
+    "category": "Desserts"
+  },
+  {
+    "id": "dish-26",
+    "title": "Bordeaux Rouge 2020",
+    "description": "Vin rouge de Bordeaux, arômes de fruits rouges et épices.",
+    "price": 45.0,
+    "image": "https://picsum.photos/400/300?random=26",
+    "alt": "Bordeaux Rouge",
+    "category": "Vins"
+  },
+  {
+    "id": "dish-27",
+    "title": "Champagne Brut",
+    "description": "Champagne traditionnel brut, bulles fines et persistantes.",
+    "price": 65.0,
+    "image": "https://picsum.photos/400/300?random=27",
+    "alt": "Champagne Brut",
+    "category": "Vins"
+  },
+  {
+    "id": "dish-28",
+    "title": "Mojito Classique",
+    "description": "Rhum blanc, menthe fraîche, citron vert et eau gazeuse.",
+    "price": 9.0,
+    "image": "https://picsum.photos/400/300?random=28",
+    "alt": "Mojito Classique",
+    "category": "Cocktails"
+  },
+  {
+    "id": "dish-29",
+    "title": "Cosmopolitan",
+    "description": "Vodka, Cointreau, jus de cranberry et citron vert.",
+    "price": 10.0,
+    "image": "https://picsum.photos/400/300?random=29",
+    "alt": "Cosmopolitan",
+    "category": "Cocktails"
+  },
+  {
+    "id": "dish-30",
+    "title": "Café Gourmand",
+    "description": "Espresso accompagné de mignardises sucrées maison.",
+    "price": 6.5,
+    "image": "https://picsum.photos/400/300?random=30",
+    "alt": "Café Gourmand",
+    "category": "Boissons chaudes"
+  },
+  {
+    "id": "dish-31",
+    "title": "Thé Earl Grey",
+    "description": "Thé noir aromatisé à la bergamote, servi avec miel et citron.",
+    "price": 4.5,
+    "image": "https://picsum.photos/400/300?random=31",
+    "alt": "Thé Earl Grey",
+    "category": "Boissons chaudes"
+  },
+  {
+    "id": "dish-32",
+    "title": "Limonade artisanale",
+    "description": "Limonade maison au citron frais et menthe du jardin.",
+    "price": 4.0,
+    "image": "https://picsum.photos/400/300?random=32",
+    "alt": "Limonade artisanale",
+    "category": "Sans Alcool"
+  },
+  {
+    "id": "dish-33",
+    "title": "Smoothie fruits rouges",
+    "description": "Smoothie fraises, framboises, myrtilles et yaourt grec.",
+    "price": 5.5,
+    "image": "https://picsum.photos/400/300?random=33",
+    "alt": "Smoothie fruits rouges",
+    "category": "Sans Alcool"
+  },
+  {
+    "id": "promo-1",
+    "title": "Menu Découverte",
+    "description": "Entrée + plat + dessert au choix, offre découverte du chef.",
+    "price": 35.0,
+    "image": "https://picsum.photos/400/300?random=34",
+    "alt": "Menu Découverte",
+    "category": "Promotions"
+  },
+  {
+    "id": "promo-2",
+    "title": "Happy Hour Cocktails",
+    "description": "Tous les cocktails à -30% de 17h à 19h du lundi au vendredi.",
+    "price": 7.0,
+    "image": "https://picsum.photos/400/300?random=35",
+    "alt": "Happy Hour",
+    "category": "Promotions"
+  },
+  {
+    "id": "new-1",
+    "title": "Ceviche de daurade",
+    "description": "Daurade marinée aux agrumes, avocat et coriandre fraîche.",
+    "price": 19.0,
+    "image": "https://picsum.photos/400/300?random=36",
+    "alt": "Ceviche de daurade",
+    "category": "Nouveautés"
+  },
+  {
+    "id": "new-2",
+    "title": "Burger végétal",
+    "description": "Steak de légumes, avocat, roquette et sauce tahini dans pain briché.",
+    "price": 16.0,
+    "image": "https://picsum.photos/400/300?random=37",
+    "alt": "Burger végétal",
+    "category": "Nouveautés"
+  }
+]
