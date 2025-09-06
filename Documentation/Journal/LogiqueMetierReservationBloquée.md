@@ -207,3 +207,7 @@ Je commence par simplement tester si la logique des tables fonctionne:
 ![Logique table disponible](image-27.png)
 
 Il faut noter qu'à chaque point stable du developpement, je fais les commits sur la branche de fonctionnalité correspondante, ici `feature/reservation_confirmation`.
+
+### Préparer une base de donnée test
+
+La table est déjà créée, il ne reste plus qu'à insérer des données de test. Je vais créer un script SQL pour peupler la base de données avec des données fictives.

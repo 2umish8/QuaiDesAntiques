@@ -1,4 +1,5 @@
-// Importer express
+// Charger les variables d'environnement (si présentes) et importer express
+require('dotenv').config();
 const express = require("express");
 
 // Créer une application express
@@ -16,7 +17,8 @@ app.get("/", (req, res) => {
   res.send("Serveur Express opérationnel !");
 });
 
-// Lancer le serveur sur le port 3000
-app.listen(3000, () => {
-  console.log("Serveur démarré sur http://localhost:3000");
+// Lancer le serveur sur le port défini dans l'environnement ou 3000
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Serveur démarré sur http://localhost:${PORT}`);
 });

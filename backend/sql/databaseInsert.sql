@@ -10,17 +10,88 @@ INSERT INTO users (id, first_name, last_name, email, password, role, default_gue
 (9, 'Marc', 'Girard', 'marc.girard@example.com', 'motdepasse9', 'client', 3, 'œufs'),
 (10, 'Léa', 'Dubois', 'lea.dubois@example.com', 'motdepasse10', 'client', 2, NULL);
 
-INSERT INTO reservations (id, date, time, number_of_guests, allergies, user_id) VALUES
-(1, '2025-09-10', '19:30:00', 4, 'fruits de mer', 1),
-(2, '2025-09-11', '12:00:00', 2, NULL, 2),
-(3, '2025-09-12', '20:00:00', 3, 'lactose', 3),
-(4, '2025-09-13', '19:00:00', 5, NULL, 4),
-(5, '2025-09-14', '12:30:00', 2, 'arachides', 5),
-(6, '2025-09-15', '20:30:00', 6, 'gluten', 6),
-(7, '2025-09-16', '19:45:00', 2, NULL, 7),
-(8, '2025-09-17', '13:00:00', 4, 'poissons', 8),
-(9, '2025-09-18', '21:00:00', 3, NULL, 9),
-(10, '2025-09-19', '12:15:00', 2, 'œufs', 10);
+INSERT INTO restaurant (id, max_capacity, lunch_opening_time, lunch_closing_time, dinner_opening_time, dinner_closing_time) VALUES
+(1, 50, '12:00:00', '14:00:00', '19:00:00', '22:00:00');
+
+INSERT INTO tables (id, restaurant_id, type, capacity, quantity) VALUES
+(1, 1, '2', 2, 6),
+(2, 1, '4', 4, 8),
+(3, 1, '6', 6, 4),
+(4, 1, 'special', 10, 2);
+
+INSERT INTO categories (id, title) VALUES
+(1, 'Entrees'),
+(2, 'Plats principaux'),
+(3, 'Desserts'),
+(4, 'Boissons'),
+(5, 'Vins');
+
+INSERT INTO dishes (id, title, description, price) VALUES
+(1, 'Salade de chevre chaud', 'Salade verte, chevre chaud sur toast, miel et noix.', 14.50),
+(2, 'Soupe a l''oignon gratinee', 'Soupe traditionnelle a l''oignon, gratinee au fromage.', 12.00),
+(3, 'Boeuf bourguignon', 'Boeuf mijote dans une sauce au vin rouge, carottes et champignons.', 22.00),
+(4, 'Steak frites', 'Entrecote grillee servie avec des frites maison et une sauce au poivre.', 24.50),
+(5, 'Poisson du jour', 'Filet de poisson frais, legumes de saison et sauce citronnee.', 21.00),
+(6, 'Creme brulee', 'Dessert classique a la vanille, avec une croute de sucre caramélisée.', 8.50),
+(7, 'Mousse au chocolat', 'Mousse onctueuse au chocolat noir.', 9.00),
+(8, 'Eau minerale', 'Bouteille de 50cl.', 4.00),
+(9, 'Cafe', 'Expresso pur arabica.', 2.50),
+(10, 'Verre de vin rouge', 'Vin de la region.', 7.00);
+
+INSERT INTO category_dish (id, category_id, dish_id) VALUES
+(1, 1, 1),
+(2, 1, 2),
+(3, 2, 3),
+(4, 2, 4),
+(5, 2, 5),
+(6, 3, 6),
+(7, 3, 7),
+(8, 4, 8),
+(9, 4, 9),
+(10, 5, 10);
+
+INSERT INTO menus (id, title, description, price) VALUES
+(1, 'Menu du Marche', 'Entree, plat et dessert du jour.', 35.00),
+(2, 'Menu Degustation', 'Selection du chef en cinq services.', 60.00);
+
+INSERT INTO menu_dish (id, menu_id, dish_id) VALUES
+(1, 1, 1),
+(2, 1, 3),
+(3, 1, 6),
+(4, 2, 2),
+(5, 2, 5),
+(6, 2, 4),
+(7, 2, 7);
+
+INSERT INTO images (id, dish_id, title, file_name) VALUES
+(1, 1, 'Salade de chevre', 'salade-chevre.jpg'),
+(2, 3, 'Boeuf bourguignon', 'boeuf-bourguignon.jpg'),
+(3, 6, 'Creme brulee', 'creme-brulee.jpg'),
+(4, 5, 'Poisson du jour', 'poisson-jour.jpg');
+
+INSERT INTO restaurant_dish (id, restaurant_id, dish_id) VALUES
+(1, 1, 1),
+(2, 1, 3),
+(3, 1, 4),
+(4, 1, 5);
+
+INSERT INTO restaurant_menu (id, restaurant_id, menu_id) VALUES
+(1, 1, 1),
+(2, 1, 2);
+
+INSERT INTO reservations (id, date, service, number_of_guests, allergies, user_id, restaurant_id) VALUES
+(1, '2025-09-10', 'dinner', 4, 'fruits de mer', 1, 1),
+(2, '2025-09-11', 'lunch', 2, NULL, 2, 1),
+(3, '2025-09-12', 'dinner', 3, 'lactose', 3, 1),
+(4, '2025-09-13', 'dinner', 5, NULL, 4, 1),
+(5, '2025-09-14', 'lunch', 2, 'arachides', 5, 1),
+(6, '2025-09-15', 'dinner', 6, 'gluten', 6, 1),
+(7, '2025-09-16', 'dinner', 2, NULL, 7, 1),
+(8, '2025-09-17', 'lunch', 4, 'poissons', 8, 1),
+(9, '2025-09-18', 'dinner', 3, NULL, 9, 1),
+(10, '2025-09-19', 'lunch', 2, 'oeufs', 10, 1);
+
+-- Fin du jeu de données de test
 
 INSERT INTO categories (id, title) VALUES
 (1, 'Entrées'),
