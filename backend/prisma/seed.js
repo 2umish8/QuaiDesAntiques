@@ -38,15 +38,20 @@ async function main() {
     restaurants.push(restaurant);
 
     // --- TableTypes ---
-    const tableSizes = [2, 4, 6, 8];
+    const tableSizes = [
+        { type: "2", capacity: 2 },
+        { type: "4", capacity: 4 },
+        { type: "6", capacity: 6 },
+        { type: "special", capacity: 8 },
+    ];
     const tableTypes = [];
-    for (const size of tableSizes) {
+    for (const table of tableSizes) {
         const tableType = await prisma.tableType.create({
             data: {
                 restaurantId: restaurant.id,
-                type: size.toString(),
-                capacity: size,
-                quantity: faker.number.int({ min: 1, max: 10 }),
+                type: table.type,
+                capacity: table.capacity,
+                quantity: faker.number.int({ min: 2, max: 8 }),
             },
         });
         tableTypes.push(tableType);
