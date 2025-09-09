@@ -1,0 +1,90 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id                Int           @id @default(autoincrement())
+  first_name        String
+  last_name         String
+  email             String        @unique
+  password          String
+  role              String
+  default_guests    Int?
+  default_allergies String?
+  reservations      Reservation[]
+}
+
+model Category {
+  id     Int    @id @default(autoincrement())
+  title  String
+  dishes Dish[] // M:N with Dish
+}
+
+model Dish {
+  id          Int          @id @default(autoincrement())
+  title       String
+  description String?
+  price       Decimal
+  images      Image[]
+  categories  Category[] // M:N with Category
+  menus       Menu[] // M:N with Menu
+  restaurants Restaurant[] // M:N with Restaurant
+}
+
+model Menu {
+  id          Int          @id @default(autoincrement())
+  title       String
+  description String?
+  price       Decimal
+  dishes      Dish[] // M:N with Dish
+  restaurants Restaurant[] // M:N with Restaurant
+}
+
+model Image {
+  id        Int     @id @default(autoincrement())
+  title     String?
+  file_name String
+  dish      Dish?   @relation(fields: [dishId], references: [id])
+  dishId    Int?
+}
+
+model Restaurant {
+  id                  Int           @id @default(autoincrement())
+  lunch_opening_time  DateTime?
+  lunch_closing_time  DateTime?
+  dinner_opening_time DateTime?
+  dinner_closing_time DateTime?
+  table_types         TableType[]
+  reservations        Reservation[]
+  dishes              Dish[] // M:N with Dish
+  menus               Menu[] // M:N with Menu
+}
+
+model TableType {
+  id           Int           @id @default(autoincrement())
+  type         String // "2", "4", "6", "special"
+  capacity     Int
+  quantity     Int
+  restaurant   Restaurant    @relation(fields: [restaurantId], references: [id])
+  restaurantId Int
+  reservations Reservation[]
+}
+
+model Reservation {
+  id               Int        @id @default(autoincrement())
+  date             DateTime
+  service          String
+  number_of_guests Int
+  allergies        String?
+  user             User       @relation(fields: [userId], references: [id])
+  userId           Int
+  restaurant       Restaurant @relation(fields: [restaurantId], references: [id])
+  restaurantId     Int
+  table_type       TableType  @relation(fields: [tableTypeId], references: [id])
+  tableTypeId      Int
+}

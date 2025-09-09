@@ -208,6 +208,58 @@ Je commence par simplement tester si la logique des tables fonctionne:
 
 Il faut noter qu'à chaque point stable du developpement, je fais les commits sur la branche de fonctionnalité correspondante, ici `feature/reservation_confirmation`.
 
-### Préparer une base de donnée test
+### Setup environnement
+
+Pour commencer, bien que je sois seul, il est utile de mettre en place un environnement de développement propre. Cela inclut la création d'une base de données locale pour tester les fonctionnalités. 
 
 La table est déjà créée, il ne reste plus qu'à insérer des données de test. Je vais créer un script SQL pour peupler la base de données avec des données fictives.
+
+Pour cela, je pourrais me contenter de simplement utiliser un autre fichier .sql en écrivant la commande d'insertion pour chaque table avec des données fictives manuellement, mais cela serait fastidieux et peu pratique. Je vais donc automatiser ce processus en utilisant un script pour générer les commandes d'insertion.
+
+Pour commencer j'installe Prisma (ORM) pour interagir avec la base de données.
+
+```bash
+npm prisma --save-dev
+npm install @prisma/client
+npx prisma init
+```
+Ayant déjà une base de données existante, je vais utiliser la commande `prisma db pull` pour générer le schéma Prisma à partir de ma base de données existante.
+
+```bash
+npx prisma db pull
+```
+
+Ensuite, une fois le schema fait dans `prisma/schema.prisma`, je peux générer le client Prisma avec:
+
+```bash
+npx prisma generate
+```
+
+Je mets ensuite en place la base de données locale en utilisant MySQL, parametré dans le fichier `.env` du backend, où j'ai précisé à Prisma comment se connecter à la base de données.
+
+![Infos connexion DB Prisma](image-30.png)
+
+Ce qui me permet ensuite de faire un `npx prisma db push` pour créer les tables dans la base de données locale.
+
+![Tables créées](image-31.png)
+
+Après cela, je fais un `npx prisma studio` pour ouvrir une interface graphique dédiée à Prisma qui me permet de visualiser et de manipuler les données dans la base de données.
+
+Finalement, je crée un script `seed.js` pour insérer des données fictives dans la base de données.
+
+Mais avant, j'installe `faker` pour générer des données aléatoires.
+
+```bash
+npm install @faker-js/faker
+```
+
+Bien que je pouvais me reférer à la documentation de Faker pour génerer les données, j'ai simplement demandé à l'IA de m'écrire un script de seed.
+
+Je m'autorise à faire cela, étant donné qu'ici, ce ne sont que des données fictives, et que l'IA m'aide à gagner du temps sur une tâche répétitive et peu valorisante.
+
+Effectivement, j'aurais pu directement demander à l'IA de me générer les données SQL directement, mais je préfère garder mon workflow habituel, et simplement l'utiliser pour m'aider à écrire ce qui est redondant.
+
+J'ai donc fait un script `seed.js` qui utilise Prisma pour insérer des données fictives dans la base de données.
+
+Une fois la base de données peuplée, je peux commencer à implémenter la logique métier pour gérer les réservations.
+
